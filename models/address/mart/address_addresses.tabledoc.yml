@@ -1,0 +1,108 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: Addresses
+description: |-
+  Every address in G-NAF that is not retired. One row is one address, with its parts, coordinates, postcode, 2021 Mesh Block and SA1. Rows are ordered by Mesh Block, so a query for one SA1 or one area reads few files.
+
+  - Aliases (another way to write an address, such as a corner lot on two streets) are rows of their own with is_alias true. Count rows where is_alias is false to count places
+  - A primary address (primary_secondary P) holds secondary addresses (S), such as the units of a block of flats
+  - sa1_code joins to the 2021 Census tables in the abs dataset (abs.census_2021.*) and to the SA1 boundaries (abs.asgs.sa1_areas)
+  - The licence forbids using G-NAF to make a list of addresses for sending mail
+primary_key: [address_detail_pid]
+licenses:
+  - AU-OPEN-GNAF
+  - CC-BY-4.0
+sources: [gnaf, mb-allocation]
+columns:
+  - name: address_detail_pid
+    title: G-NAF address ID
+    description: ADDRESS_DETAIL_PID in G-NAF, such as GANSW704471209. It stays the same across releases
+  - name: full_address
+    title: Full address
+    description: The parts joined in the usual Australian order, such as UNIT 3, 12 SMITH STREET, NEWTOWN NSW 2042. Built by Queria; G-NAF has no such column
+  - name: building_name
+    title: Building name
+  - name: flat_type
+    title: Flat type
+    description: UNIT, APARTMENT, SHOP and so on
+    dimension: categorical
+  - name: flat_number
+    title: Flat number
+    description: Prefix, number and suffix together, such as 3A
+  - name: level_type
+    title: Level type
+    description: LEVEL, FLOOR, BASEMENT and so on
+    dimension: categorical
+  - name: level_number
+    title: Level number
+  - name: number_first
+    title: Street number
+    description: The first (or only) street number, with its prefix and suffix
+  - name: number_last
+    title: Last street number
+    description: The last number of a range such as 12-14. NULL for a single number
+  - name: lot_number
+    title: Lot number
+    description: The lot number of an address that has no street number
+  - name: street_name
+    title: Street name
+  - name: street_type
+    title: Street type
+    description: The street type in full, such as STREET, ROAD or AVENUE
+    dimension: categorical
+  - name: street_suffix
+    title: Street suffix
+    description: NORTH, EXTENSION and so on
+    dimension: categorical
+  - name: locality_name
+    title: Locality
+    description: The suburb or town
+  - name: state
+    title: State
+    description: The abbreviation of the state or territory (NSW, VIC, QLD, SA, WA, TAS, NT, ACT, OT for other territories)
+    dimension: categorical
+  - name: postal_code
+    title: Postcode
+    entity: au.postal_code
+  - name: latitude
+    title: Latitude
+    description: GDA2020, in decimal degrees. GDA2020 is within a few centimetres of WGS 84 today
+  - name: longitude
+    title: Longitude
+    description: GDA2020, in decimal degrees
+  - name: geometry
+    title: Location
+    description: The point of latitude and longitude
+  - name: geocode_type
+    title: Geocode type
+    description: What the point marks, such as PROPERTY CENTROID, FRONTAGE CENTRE SETBACK or STREET LOCALITY
+    dimension: categorical
+  - name: confidence
+    title: Confidence
+    description: How many of G-NAF's contributing sources (up to three) hold the address, from -1 (none now) to 2 (all three)
+  - name: is_alias
+    title: Is an alias
+  - name: primary_secondary
+    title: Primary or secondary
+    description: P for a primary address that holds others, S for a secondary address within one, NULL otherwise
+    dimension: categorical
+  - name: legal_parcel_id
+    title: Legal parcel ID
+    description: The land parcel identifier the state uses
+  - name: mesh_block_code
+    title: Mesh Block code (2021)
+    entity: au.mb
+  - name: sa1_code
+    title: SA1 code (2021)
+    description: From the ABS Mesh Block allocation file of ASGS Edition 3. NULL where the address has no Mesh Block
+    entity: au.sa1
+  - name: created_date
+    title: Created
+    dimension: time
+    granularity: day
+  - name: last_modified_date
+    title: Last modified
+    dimension: time
+    granularity: day
+  - name: source_sha256
+    title: SHA-256 of the G-NAF file
+    description: The same as sha256 of the gnaf row in source_files

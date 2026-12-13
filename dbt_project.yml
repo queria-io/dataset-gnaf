@@ -1,0 +1,33 @@
+name: "gnaf"
+version: "1.0.0"
+
+# 公開するテーブル名から層・スキーマ名・データセット名を外す（shared/macros/generate_alias_name.sql）
+vars:
+  public_names: true
+
+profile: "gnaf"
+
+model-paths: ["models"]
+macro-paths: ["macros", "shared/macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  gnaf:
+    +database: gnaf
+    +materialized: table
+    address:
+      # 住所は全国で約 1,600 万行あるので、raw と stg はテーブルにせず mart の中で展開する
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      # メッシュブロック順に並べ、行グループを 65,536 行にする。SA1 や郵便番号で引くと
+      # 少しの行グループだけを読めばよい。
+      # 設定はスキーマに付く (dbt は __dbt_tmp に書いてから改名するので、テーブルに付けても効かない)
+      # PR のビルド確認（ci/profiles.yml、target ci）は DuckLake でないので付けない
+      +pre-hook:
+        - "{{ \"CALL gnaf.set_option('parquet_row_group_size', 65536, schema => 'address')\" if target.name != 'ci' else '' }}"
+        - "{{ \"CALL gnaf.set_option('parquet_compression', 'zstd', schema => 'address')\" if target.name != 'ci' else '' }}"

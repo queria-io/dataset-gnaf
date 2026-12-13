@@ -1,0 +1,12 @@
+# PR のビルド確認用。公開ストレージには書かず、手元の DuckDB ファイルに作る
+gnaf:
+  target: ci
+  outputs:
+    ci:
+      type: duckdb
+      path: target/gnaf.duckdb
+      schema: main
+      threads: 1
+      extensions:
+        - spatial
+        - excel
