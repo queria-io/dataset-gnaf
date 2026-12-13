@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: gnaf
+title:
+  en: G-NAF Australian addresses
+  ja: G-NAF オーストラリアの住所
+description:
+  en: |-
+    Every physical address in Australia from G-NAF (the Geocoded National Address File), one row per address, with its coordinates, postcode, 2021 Mesh Block and Statistical Area Level 1 (SA1). Use it to geocode addresses, to count addresses in an area, and to join addresses to the 2021 Census through the SA1 code (the abs dataset).
+
+    - Coordinates are GDA2020 latitude and longitude of the default geocode, usually the centre of the property
+    - The SA1 code comes from the ABS Mesh Block allocation file of ASGS Edition 3, the edition the 2021 Census uses
+    - The licence forbids using G-NAF to make a list of addresses for sending mail. Read the Open G-NAF End User Licence Agreement before you use it
+
+    Incorporates or developed using G-NAF © Geoscape Australia licensed by the Commonwealth of Australia under the Open Geo-coded National Address File (G-NAF) End User Licence Agreement. SA1 codes: Australian Bureau of Statistics, ASGS Edition 3, CC BY 4.0. Processed by Queria.
+  ja: |-
+    オーストラリアのすべての住所（G-NAF、Geocoded National Address File）です。1 行が 1 住所で、座標・郵便番号・2021 年のメッシュブロック・SA1（統計区の最小単位）を持ちます。住所の座標を引く、地域の住所を数える、SA1 コードで 2021 年国勢調査（abs データセット）とつなぐ、といった使い方ができます。
+
+    - 座標は既定のジオコード（多くは敷地の中心）の GDA2020 の緯度経度です
+    - SA1 コードは、2021 年国勢調査が使う ASGS 第 3 版のメッシュブロック割当表から引いています
+    - ライセンスは、G-NAF で郵送用の住所リストを作ることを禁じています。使う前に Open G-NAF End User Licence Agreement を読んでください
+
+    出典：G-NAF © Geoscape Australia（Open G-NAF End User Licence Agreement のもとでオーストラリア連邦が提供）。SA1 コード：オーストラリア統計局（ABS）ASGS 第 3 版、CC BY 4.0。Queria が加工したものです。
+language: en
+topics:
+  - Australia
+  - address
+  - geocoding
+  - postcode
+  - Mesh Block
+  - SA1
+synonyms:
+  - G-NAF
+  - Geocoded National Address File
+  - Australian address file
+update_frequency: quarterly
+spatial_coverage: [AU]
+licenses:
+  - AU-OPEN-GNAF
+  - CC-BY-4.0
+sources:
+  - id: gnaf
+    title: Geocoded National Address File (G-NAF), data.gov.au
+    url: https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf
+  - id: gnaf-eula
+    title: Open G-NAF End User Licence Agreement
+    url: https://data.gov.au/data/dataset/19432f89-dc3a-4ef3-b943-5326ef1dbecc/resource/09f74802-08b1-4214-a6ea-3591b2753d30/download/20160226-eula-open-g-naf.pdf
+  - id: mb-allocation
+    title: ASGS Edition 3 allocation files, Australian Bureau of Statistics
+    url: https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/allocation-files
+contributors:
+  - id: geoscape
+    title: Geoscape Australia
+    url: https://geoscape.com.au/
+    roles: [originator]
+  - id: data-gov-au
+    title: data.gov.au
+    url: https://data.gov.au/
+    roles: [publisher]
+  - id: abs
+    title: Australian Bureau of Statistics
+    url: https://www.abs.gov.au/
+    roles: [originator]
+schemas:
+  - name: address
+    title:
+      en: Addresses
+      ja: 住所

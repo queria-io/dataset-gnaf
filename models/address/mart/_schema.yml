@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: address_addresses
+    columns:
+      - name: address_detail_pid
+        data_tests:
+          - unique
+          - not_null
+      - name: full_address
+        data_tests:
+          - not_null
+      - name: state
+        data_tests:
+          - not_null
+  - name: address_source_files
+    columns:
+      - name: file
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,39 @@
+name: Build
+
+# 公開せずに取得と dbt build だけを回す。G-NAF の zip（約 1.7GB）は全州分を取り、表の列をログに出す
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      # 共通のスクリプト (dataset-shared) を main で取得する
+      - run: git clone --depth=1 https://github.com/queria-io/dataset-shared.git shared
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - run: uv run --group dev pytest
+      - run: uv run python -c "import main; main.fetch()"
+      - run: du -sh data/gnaf/psv/* && df -h .
+      - run: uv run dbt build --profiles-dir ci
+      # 出来たテーブルの形を確かめる
+      - run: |
+          uv run python - <<'PY'
+          import duckdb
+          con = duckdb.connect("target/gnaf.duckdb", read_only=True)
+          con.execute("LOAD spatial")
+          for sql in [
+              "SELECT count(*) AS addresses, count(sa1_code) AS with_sa1, count(latitude) AS with_point, count(*) FILTER (WHERE NOT is_alias) AS principal FROM address.addresses",
+              "SELECT state, count(*) FROM address.addresses GROUP BY ALL ORDER BY 1",
+              "SELECT full_address, postal_code, latitude, longitude, geocode_type, mesh_block_code, sa1_code FROM address.addresses USING SAMPLE 5 ROWS",
+              "SELECT * FROM address.source_files",
+          ]:
+              print(con.sql(sql))
+          PY
