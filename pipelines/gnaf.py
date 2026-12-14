@@ -33,7 +33,8 @@ MB_ALLOCATION_URL = (
     "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/"
     "edition-3-july-2021-june-2026/access-and-downloads/allocation-files/MB_2021_AUST.xlsx"
 )
-USER_AGENT = "dataset-gnaf (+https://github.com/queria-io/dataset-gnaf)"
+# data.gov.au の API は dataset-data-gov-au が毎週読めている名乗りに合わせる
+USER_AGENT = "queria-build (+https://queria.io)"
 OUT = Path("data/gnaf")
 PSV_DIR = OUT / "psv"
 SOURCE_FILES = OUT / "source_file.ndjson"
