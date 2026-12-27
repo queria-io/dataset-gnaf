@@ -20,3 +20,7 @@ The data was processed by Queria: retired addresses were removed, the parts were
 ## Licence
 
 This dataset is under the Open G-NAF End User Licence Agreement, not CC0 like most of Queria. The agreement allows commercial use and requires the attribution above. It does not allow using G-NAF to make a list of addresses for sending mail. Read the agreement before you use the data.
+
+## Code license
+
+The code in this repository is licensed under [MIT](LICENSE.md). The license does not cover the data. See the source notes for the terms that apply to the data.
