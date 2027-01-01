@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: address.addresses
 title: Addresses
 description: |-
   Every address in G-NAF that is not retired. One row is one address, with its parts, coordinates, postcode, 2021 Mesh Block and SA1. Rows are ordered by Mesh Block, so a query for one SA1 or one area reads few files.
